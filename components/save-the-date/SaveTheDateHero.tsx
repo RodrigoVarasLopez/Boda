@@ -66,7 +66,7 @@ export function SaveTheDateHero({ onDiscoverClick }: SaveTheDateHeroProps) {
       {/* Pure Cover Photo Section */}
       <section
         aria-label="Save the Date — Rodrigo y Stephanie"
-        className="relative w-full min-h-[100svh] flex flex-col justify-between overflow-hidden bg-[#1C1B19] text-[#FAF8F5] select-none"
+        className="relative w-full aspect-square sm:aspect-[4/3] lg:aspect-auto lg:min-h-[100svh] flex flex-col justify-between overflow-hidden bg-[#1C1B19] text-[#FAF8F5] select-none"
       >
         {/* Background Photography — Mobile vs Desktop Art Direction */}
         <div className="absolute inset-0 z-0 overflow-hidden">
@@ -80,7 +80,7 @@ export function SaveTheDateHero({ onDiscoverClick }: SaveTheDateHeroProps) {
               unoptimized={heroMobile.startsWith('data:')}
               sizes="100vw"
               quality={88}
-              className={`object-cover object-[44%_42%] transition-transform duration-[2800ms] ease-out will-change-transform ${
+              className={`object-cover object-[38%_48%] transition-transform duration-[2800ms] ease-out will-change-transform ${
                 isLoaded ? 'scale-100' : 'scale-[1.06]'
               }`}
             />
@@ -115,7 +115,7 @@ export function SaveTheDateHero({ onDiscoverClick }: SaveTheDateHeroProps) {
 
         {/* Top-Left Minimal Label */}
         <header
-          className={`relative z-10 w-full px-6 sm:px-10 lg:px-16 pt-7 sm:pt-9 flex items-center justify-start transition-all duration-1000 ease-out ${
+          className={`relative z-10 w-full px-6 sm:px-10 lg:px-16 pt-6 sm:pt-9 flex items-center justify-start transition-all duration-1000 ease-out ${
             isLoaded ? 'opacity-100 translate-y-0' : 'opacity-0 -translate-y-2'
           }`}
         >
@@ -129,7 +129,7 @@ export function SaveTheDateHero({ onDiscoverClick }: SaveTheDateHeroProps) {
       <section
         ref={introRef}
         aria-label="Rodrigo y Stephanie — Save the Date y cuenta atrás"
-        className="relative w-full bg-[#1C1B19] text-[#FAF8F5] py-20 sm:py-28 lg:py-36 px-5 sm:px-10 lg:px-16 overflow-hidden"
+        className="relative w-full bg-[#1C1B19] text-[#FAF8F5] pt-10 pb-20 sm:pt-16 sm:pb-28 lg:py-36 px-5 sm:px-10 lg:px-16 overflow-hidden"
       >
         <div
           className={`max-w-4xl mx-auto border border-[#E6DDCF]/20 bg-[#22201D]/65 px-6 sm:px-12 lg:px-16 py-14 sm:py-20 lg:py-24 flex flex-col items-center text-center shadow-2xl transition-all duration-1000 ease-out ${
