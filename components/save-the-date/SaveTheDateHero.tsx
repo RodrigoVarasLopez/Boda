@@ -49,9 +49,10 @@ export function SaveTheDateHero({ onDiscoverClick }: SaveTheDateHeroProps) {
             alt={`${config.couple_names} en cubierta durante su compromiso al atardecer`}
             fill
             priority
+            unoptimized={heroMobile.startsWith('data:')}
             sizes="100vw"
             quality={88}
-            className={`object-cover object-[50%_32%] transition-transform duration-[2800ms] ease-out will-change-transform ${
+            className={`object-cover object-[44%_38%] transition-transform duration-[2800ms] ease-out will-change-transform ${
               isLoaded ? 'scale-100' : 'scale-[1.06]'
             }`}
           />
@@ -64,9 +65,10 @@ export function SaveTheDateHero({ onDiscoverClick }: SaveTheDateHeroProps) {
             alt={`${config.couple_names} al atardecer frente al mar`}
             fill
             priority
+            unoptimized={heroDesktop.startsWith('data:')}
             sizes="100vw"
             quality={90}
-            className={`object-cover object-[50%_38%] transition-transform duration-[3200ms] ease-out will-change-transform ${
+            className={`object-cover object-[50%_52%] transition-transform duration-[3200ms] ease-out will-change-transform ${
               isLoaded ? 'scale-100' : 'scale-[1.05]'
             }`}
           />
