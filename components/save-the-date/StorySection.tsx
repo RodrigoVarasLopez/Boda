@@ -52,79 +52,115 @@ export function StorySection() {
     <section
       id="nuestra-historia"
       aria-label="Nuestra historia"
-      className="relative w-full bg-[#FAF8F5] text-[#1C1B19] py-20 sm:py-28 lg:py-36 overflow-hidden"
+      className="relative w-full bg-[#FAF8F5] text-[#1C1B19] overflow-hidden"
     >
-      {/* Subtle Top Editorial Index */}
-      <div className="max-w-6xl mx-auto px-6 sm:px-10 lg:px-16 mb-14 sm:mb-20 lg:mb-24 flex items-center justify-between border-b border-[#E6DDCF] pb-5">
-        <span className="text-[10px] sm:text-[11px] uppercase tracking-[0.36em] text-[#7E7971] font-sans">
-          01 · Nuestra Historia
-        </span>
-        <span className="text-[10px] sm:text-[11px] uppercase tracking-[0.32em] text-[#7E7971] font-sans">
-          R &amp; S
-        </span>
-      </div>
+      {/* BAND 1 — Header + CHAPTER I: "Hay historias que empiezan sin saber hasta dónde van a llegar." */}
+      <div className="w-full bg-[#FAF8F5] pt-20 pb-20 sm:pt-28 sm:pb-28 lg:pt-36 lg:pb-32">
+        {/* Subtle Top Editorial Index */}
+        <div className="max-w-6xl mx-auto px-6 sm:px-10 lg:px-16 mb-14 sm:mb-20 lg:mb-24 flex items-center justify-between border-b border-[#E6DDCF] pb-5">
+          <span className="text-[10px] sm:text-[11px] uppercase tracking-[0.36em] text-[#7E7971] font-sans">
+            01 · Nuestra Historia
+          </span>
+          <span className="text-[10px] sm:text-[11px] uppercase tracking-[0.32em] text-[#7E7971] font-sans">
+            R &amp; S
+          </span>
+        </div>
 
-      <div className="max-w-6xl mx-auto px-6 sm:px-10 lg:px-16 space-y-24 sm:space-y-32 lg:space-y-40">
-        {/* CHAPTER I: "Hay historias que empiezan sin saber hasta dónde van a llegar." */}
-        <div
-          ref={beat1.ref}
-          className={`grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center transition-all duration-1000 ease-out ${
-            beat1.visible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'
-          }`}
-        >
-          {/* Primary Vertical Portrait */}
-          <div className="lg:col-span-6 relative">
-            <div className="relative aspect-[3/4] w-full overflow-hidden bg-[#EFE8DB] shadow-editorial">
-              <Image
-                src={s1Portrait}
-                alt={`${config.couple_names} frente al mar junto al faro`}
-                fill
-                unoptimized={s1Portrait.startsWith('data:')}
-                sizes="(max-width: 1024px) 100vw, 50vw"
-                className={`object-cover object-center transition-transform duration-[2200ms] ease-out ${
-                  beat1.visible ? 'scale-100' : 'scale-[1.04]'
-                }`}
-              />
-            </div>
-          </div>
-
-          {/* Editorial Quote + Secondary Detail Frame on Desktop */}
-          <div className="lg:col-span-6 lg:pl-6 flex flex-col justify-between space-y-8 lg:space-y-12">
-            <div className="max-w-md mx-auto lg:mx-0 text-center lg:text-left py-2 sm:py-4">
-              <span
-                aria-hidden="true"
-                className="inline-block w-8 h-[1px] bg-[#A99B8A] mb-6"
-              />
-              <p className="font-serif text-[1.75rem] sm:text-4xl lg:text-[2.5rem] leading-[1.22] font-normal text-[#1C1B19] tracking-[-0.01em]">
-                Hay historias que empiezan sin saber hasta dónde van a llegar.
-              </p>
+        <div className="max-w-6xl mx-auto px-6 sm:px-10 lg:px-16">
+          <div
+            ref={beat1.ref}
+            className={`grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center transition-all duration-1000 ease-out ${
+              beat1.visible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'
+            }`}
+          >
+            {/* Primary Vertical Portrait */}
+            <div className="lg:col-span-6 relative">
+              <div className="relative aspect-[3/4] w-full overflow-hidden bg-[#EFE8DB] shadow-editorial">
+                <Image
+                  src={s1Portrait}
+                  alt={`${config.couple_names} frente al mar junto al faro`}
+                  fill
+                  unoptimized={s1Portrait.startsWith('data:')}
+                  sizes="(max-width: 1024px) 100vw, 50vw"
+                  className={`object-cover object-center transition-transform duration-[2200ms] ease-out ${
+                    beat1.visible ? 'scale-100' : 'scale-[1.04]'
+                  }`}
+                />
+              </div>
             </div>
 
-            <div className="relative aspect-[4/5] w-4/5 sm:w-3/4 mx-auto lg:w-[76%] lg:ml-auto lg:mr-0 overflow-hidden bg-[#EFE8DB] shadow-soft">
-              <Image
-                src={s1Wide}
-                alt={`Detalle de los pasos de ${config.couple_names} entre pétalos de rosa`}
-                fill
-                unoptimized={s1Wide.startsWith('data:')}
-                sizes="(max-width: 1024px) 100vw, 45vw"
-                className={`object-cover object-[50%_68%] transition-transform duration-[2400ms] delay-150 ease-out ${
-                  beat1.visible ? 'scale-100' : 'scale-[1.04]'
-                }`}
-              />
+            {/* Mobile: Photo 2 then Quote; Desktop: Quote on top, Photo 2 below */}
+            <div className="lg:col-span-6 lg:pl-6 flex flex-col-reverse lg:flex-col justify-between gap-8 lg:gap-12">
+              <div className="max-w-md mx-auto lg:mx-0 text-center lg:text-left py-2 sm:py-4">
+                <span
+                  aria-hidden="true"
+                  className="inline-block w-8 h-[1px] bg-[#A99B8A] mb-6"
+                />
+                <p className="font-serif text-[1.75rem] sm:text-4xl lg:text-[2.5rem] leading-[1.22] font-normal text-[#1C1B19] tracking-[-0.01em]">
+                  Hay historias que empiezan sin saber hasta dónde van a llegar.
+                </p>
+              </div>
+
+              <div className="relative aspect-[4/5] w-4/5 sm:w-3/4 mx-auto lg:w-[76%] lg:ml-auto lg:mr-0 overflow-hidden bg-[#EFE8DB] shadow-soft">
+                <Image
+                  src={s1Wide}
+                  alt={`Detalle de los pasos de ${config.couple_names} entre pétalos de rosa`}
+                  fill
+                  unoptimized={s1Wide.startsWith('data:')}
+                  sizes="(max-width: 1024px) 100vw, 45vw"
+                  className={`object-cover object-[50%_68%] transition-transform duration-[2400ms] delay-150 ease-out ${
+                    beat1.visible ? 'scale-100' : 'scale-[1.04]'
+                  }`}
+                />
+              </div>
             </div>
           </div>
         </div>
+      </div>
 
-        {/* CHAPTER II: "La nuestra nos ha traído hasta aquí." */}
-        <div
-          ref={beat2.ref}
-          className={`grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center transition-all duration-1000 ease-out ${
-            beat2.visible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'
-          }`}
-        >
-          {/* Left Column on Desktop: Quote + Ring Detail */}
-          <div className="lg:col-span-5 order-2 lg:order-1 flex flex-col justify-between space-y-8 lg:space-y-12">
-            <div className="max-w-md mx-auto lg:mx-0 text-center lg:text-left py-2 sm:py-4">
+      {/* BAND 2 — CHAPTER II: "La nuestra nos ha traído hasta aquí." */}
+      <div className="w-full bg-[#EDE6D8] border-y border-[#DDD2C0]/80 py-20 sm:py-28 lg:py-32">
+        <div className="max-w-6xl mx-auto px-6 sm:px-10 lg:px-16">
+          <div
+            ref={beat2.ref}
+            className={`grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-x-12 lg:gap-y-10 items-center transition-all duration-1000 ease-out ${
+              beat2.visible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'
+            }`}
+          >
+            {/* Child 1 — Engagement Ring FIRST (mobile top, desktop top-left) */}
+            <div className="lg:col-span-5 lg:col-start-1 lg:row-start-1">
+              <div className="relative aspect-[4/5] w-4/5 sm:w-3/4 mx-auto lg:w-4/5 lg:mx-0 overflow-hidden bg-[#E2D8C7] shadow-soft">
+                <Image
+                  src={s2Detail}
+                  alt={`Detalle del anillo de compromiso de ${config.couple_names}`}
+                  fill
+                  unoptimized={s2Detail.startsWith('data:')}
+                  sizes="(max-width: 1024px) 75vw, 35vw"
+                  className={`object-cover object-[50%_16%] transition-transform duration-[2400ms] delay-150 ease-out ${
+                    beat2.visible ? 'scale-100' : 'scale-[1.05]'
+                  }`}
+                />
+              </div>
+            </div>
+
+            {/* Child 2 — Boat Gaze SECOND (mobile middle, desktop right spanning 2 rows) */}
+            <div className="lg:col-span-7 lg:col-start-6 lg:row-start-1 lg:row-span-2">
+              <div className="relative aspect-[3/4] sm:aspect-[4/5] w-full overflow-hidden bg-[#E2D8C7] shadow-editorial">
+                <Image
+                  src={s2Portrait}
+                  alt={`Mirada cómplice de ${config.couple_names} brindando al atardecer`}
+                  fill
+                  unoptimized={s2Portrait.startsWith('data:')}
+                  sizes="(max-width: 1024px) 100vw, 58vw"
+                  className={`object-cover object-[50%_22%] transition-transform duration-[2200ms] ease-out ${
+                    beat2.visible ? 'scale-100' : 'scale-[1.04]'
+                  }`}
+                />
+              </div>
+            </div>
+
+            {/* Child 3 — Quote THIRD (mobile bottom, desktop bottom-left) */}
+            <div className="lg:col-span-5 lg:col-start-1 lg:row-start-2 max-w-md mx-auto lg:mx-0 text-center lg:text-left py-2 sm:py-4">
               <span
                 aria-hidden="true"
                 className="inline-block w-8 h-[1px] bg-[#A99B8A] mb-6"
@@ -133,86 +169,61 @@ export function StorySection() {
                 La nuestra nos ha traído hasta aquí.
               </p>
             </div>
-
-            <div className="relative aspect-[4/5] w-4/5 sm:w-3/4 mx-auto lg:mx-0 overflow-hidden bg-[#EFE8DB] shadow-soft">
-              <Image
-                src={s2Detail}
-                alt={`Detalle del anillo de compromiso de ${config.couple_names}`}
-                fill
-                unoptimized={s2Detail.startsWith('data:')}
-                sizes="(max-width: 1024px) 75vw, 35vw"
-                className={`object-cover object-[50%_16%] transition-transform duration-[2400ms] delay-150 ease-out ${
-                  beat2.visible ? 'scale-100' : 'scale-[1.05]'
-                }`}
-              />
-            </div>
-          </div>
-
-          {/* Right Column on Desktop: Primary Romantic Kiss Portrait */}
-          <div className="lg:col-span-7 order-1 lg:order-2">
-            <div className="relative aspect-[3/4] sm:aspect-[4/5] w-full overflow-hidden bg-[#EFE8DB] shadow-editorial">
-              <Image
-                src={s2Portrait}
-                alt={`Mirada cómplice de ${config.couple_names} brindando al atardecer`}
-                fill
-                unoptimized={s2Portrait.startsWith('data:')}
-                sizes="(max-width: 1024px) 100vw, 58vw"
-                className={`object-cover object-[50%_22%] transition-transform duration-[2200ms] ease-out ${
-                  beat2.visible ? 'scale-100' : 'scale-[1.04]'
-                }`}
-              />
-            </div>
           </div>
         </div>
+      </div>
 
-        {/* CHAPTER III: "Y ahora queremos celebrarlo contigo." */}
-        <div
-          ref={beat3.ref}
-          className={`pt-4 sm:pt-8 transition-all duration-1000 ease-out ${
-            beat3.visible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'
-          }`}
-        >
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
-            <div className="lg:col-span-7">
-              <div className="relative aspect-[3/4] sm:aspect-[4/5] w-full overflow-hidden bg-[#EFE8DB] shadow-editorial">
-                <Image
-                  src={s3Portrait}
-                  alt={`${config.couple_names} sirviendo champán al atardecer`}
-                  fill
-                  unoptimized={s3Portrait.startsWith('data:')}
-                  sizes="(max-width: 1024px) 100vw, 58vw"
-                  className={`object-cover object-[50%_46%] transition-transform duration-[2200ms] ease-out ${
-                    beat3.visible ? 'scale-100' : 'scale-[1.04]'
-                  }`}
-                />
-              </div>
-            </div>
-
-            <div className="lg:col-span-5 flex flex-col items-center lg:items-start text-center lg:text-left space-y-8 lg:space-y-10 lg:pl-4">
-              <div className="relative aspect-[4/5] w-4/5 sm:w-3/4 mx-auto lg:mx-0 overflow-hidden bg-[#EFE8DB] shadow-soft">
-                <Image
-                  src={s3Candid}
-                  alt={`${config.couple_names} brindando elegantes de celebración`}
-                  fill
-                  unoptimized={s3Candid.startsWith('data:')}
-                  sizes="(max-width: 1024px) 75vw, 30vw"
-                  className={`object-cover object-[50%_55%] transition-transform duration-[2400ms] delay-150 ease-out ${
-                    beat3.visible ? 'scale-100' : 'scale-[1.04]'
-                  }`}
-                />
+      {/* BAND 3 — CHAPTER III: "Y ahora queremos celebrarlo contigo." */}
+      <div className="w-full bg-[#FAF8F5] py-20 sm:py-28 lg:py-32">
+        <div className="max-w-6xl mx-auto px-6 sm:px-10 lg:px-16">
+          <div
+            ref={beat3.ref}
+            className={`transition-all duration-1000 ease-out ${
+              beat3.visible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'
+            }`}
+          >
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
+              <div className="lg:col-span-7">
+                <div className="relative aspect-[3/4] sm:aspect-[4/5] w-full overflow-hidden bg-[#EFE8DB] shadow-editorial">
+                  <Image
+                    src={s3Portrait}
+                    alt={`${config.couple_names} sirviendo champán al atardecer`}
+                    fill
+                    unoptimized={s3Portrait.startsWith('data:')}
+                    sizes="(max-width: 1024px) 100vw, 58vw"
+                    className={`object-cover object-[50%_46%] transition-transform duration-[2200ms] ease-out ${
+                      beat3.visible ? 'scale-100' : 'scale-[1.04]'
+                    }`}
+                  />
+                </div>
               </div>
 
-              <div className="py-4 sm:py-6">
-                <span
-                  aria-hidden="true"
-                  className="inline-block w-10 h-[1px] bg-[#68715C] mb-6"
-                />
-                <p className="font-serif text-[2rem] sm:text-4xl lg:text-[2.75rem] leading-[1.18] font-normal text-[#1C1B19]">
-                  Y ahora queremos celebrarlo contigo.
-                </p>
-                <p className="mt-5 text-[11px] uppercase tracking-[0.34em] text-[#7E7971] font-sans">
-                  {config.couple_names || 'Rodrigo & Stephanie'}
-                </p>
+              <div className="lg:col-span-5 flex flex-col items-center lg:items-start text-center lg:text-left space-y-8 lg:space-y-10 lg:pl-4">
+                <div className="relative aspect-[4/5] w-4/5 sm:w-3/4 mx-auto lg:mx-0 overflow-hidden bg-[#EFE8DB] shadow-soft">
+                  <Image
+                    src={s3Candid}
+                    alt={`${config.couple_names} brindando elegantes de celebración`}
+                    fill
+                    unoptimized={s3Candid.startsWith('data:')}
+                    sizes="(max-width: 1024px) 75vw, 30vw"
+                    className={`object-cover object-[50%_55%] transition-transform duration-[2400ms] delay-150 ease-out ${
+                      beat3.visible ? 'scale-100' : 'scale-[1.04]'
+                    }`}
+                  />
+                </div>
+
+                <div className="py-4 sm:py-6">
+                  <span
+                    aria-hidden="true"
+                    className="inline-block w-10 h-[1px] bg-[#68715C] mb-6"
+                  />
+                  <p className="font-serif text-[2rem] sm:text-4xl lg:text-[2.75rem] leading-[1.18] font-normal text-[#1C1B19]">
+                    Y ahora queremos celebrarlo contigo.
+                  </p>
+                  <p className="mt-5 text-[11px] uppercase tracking-[0.34em] text-[#7E7971] font-sans">
+                    {config.couple_names || 'Rodrigo & Stephanie'}
+                  </p>
+                </div>
               </div>
             </div>
           </div>
