@@ -61,10 +61,10 @@ const IMAGE_SLOTS: ImageSlotMeta[] = [
   },
   {
     key: 'story_1_wide',
-    title: 'Historia I · Formato Ancho',
+    title: 'Historia I · Detalle',
     section: '01 · Historia',
-    aspect: 'aspect-[3/2] max-h-[140px]',
-    description: 'Detalle complementario apaisado de la primera escena.',
+    aspect: 'aspect-[4/5] max-h-[140px]',
+    description: 'Fotografía complementaria vertical de la primera escena (cuando nos conocimos).',
     defaultSrc: DEFAULT_SAVE_THE_DATE_IMAGES.story_1_wide,
   },
   {

@@ -77,17 +77,18 @@ export function StorySection() {
             <div className="relative aspect-[3/4] w-full overflow-hidden bg-[#EFE8DB] shadow-editorial">
               <Image
                 src={s1Portrait}
-                alt={`${config.couple_names} en la proa`}
+                alt={`${config.couple_names} frente al mar junto al faro`}
                 fill
+                unoptimized={s1Portrait.startsWith('data:')}
                 sizes="(max-width: 1024px) 100vw, 50vw"
-                className={`object-cover object-[50%_28%] transition-transform duration-[2200ms] ease-out ${
+                className={`object-cover object-center transition-transform duration-[2200ms] ease-out ${
                   beat1.visible ? 'scale-100' : 'scale-[1.04]'
                 }`}
               />
             </div>
           </div>
 
-          {/* Editorial Quote + Secondary Wide Frame on Desktop */}
+          {/* Editorial Quote + Secondary Detail Frame on Desktop */}
           <div className="lg:col-span-6 lg:pl-6 flex flex-col justify-between space-y-8 lg:space-y-12">
             <div className="max-w-md mx-auto lg:mx-0 text-center lg:text-left py-2 sm:py-4">
               <span
@@ -99,13 +100,14 @@ export function StorySection() {
               </p>
             </div>
 
-            <div className="relative aspect-[3/2] w-full lg:w-[92%] lg:ml-auto overflow-hidden bg-[#EFE8DB] shadow-soft">
+            <div className="relative aspect-[4/5] w-4/5 sm:w-3/4 mx-auto lg:w-[76%] lg:ml-auto lg:mr-0 overflow-hidden bg-[#EFE8DB] shadow-soft">
               <Image
                 src={s1Wide}
-                alt={`${config.couple_names} riendo juntos con complicidad`}
+                alt={`Detalle de los pasos de ${config.couple_names} entre pétalos de rosa`}
                 fill
+                unoptimized={s1Wide.startsWith('data:')}
                 sizes="(max-width: 1024px) 100vw, 45vw"
-                className={`object-cover object-[50%_35%] transition-transform duration-[2400ms] delay-150 ease-out ${
+                className={`object-cover object-[50%_68%] transition-transform duration-[2400ms] delay-150 ease-out ${
                   beat1.visible ? 'scale-100' : 'scale-[1.04]'
                 }`}
               />
