@@ -1,130 +1,169 @@
 'use client';
 
 import React, { useEffect, useRef, useState } from 'react';
+import { useSaveTheDateConfig } from '@/lib/save-the-date-store';
 
 export function AmbientAudioButton() {
+  const { config } = useSaveTheDateConfig();
+  const audioSrc = config.audio_url || '/save-the-date/song.mp3';
+
+  const audioRef = useRef<HTMLAudioElement | null>(null);
+  const buttonRef = useRef<HTMLButtonElement | null>(null);
+  const userPausedRef = useRef(false);
+
   const [isPlaying, setIsPlaying] = useState(false);
-  const audioCtxRef = useRef<AudioContext | null>(null);
-  const intervalRef = useRef<ReturnType<typeof setInterval> | null>(null);
-
-  const stopAudio = () => {
-    if (intervalRef.current) {
-      clearInterval(intervalRef.current);
-      intervalRef.current = null;
-    }
-    if (audioCtxRef.current) {
-      try {
-        audioCtxRef.current.close();
-      } catch {
-        // Ignore close errors
-      }
-      audioCtxRef.current = null;
-    }
-    setIsPlaying(false);
-  };
-
-  const playWarmChordSequence = () => {
-    const AudioContextClass =
-      window.AudioContext || (window as unknown as { webkitAudioContext: typeof AudioContext }).webkitAudioContext;
-    if (!AudioContextClass) return;
-
-    const ctx = new AudioContextClass();
-    audioCtxRef.current = ctx;
-
-    // Warm cinematic chord voicings (Fmaj7 -> Cmaj7/E -> Dm9 -> Am7)
-    const chords = [
-      [174.61, 261.63, 329.63, 440.0],
-      [164.81, 261.63, 329.63, 392.0],
-      [146.83, 220.0, 261.63, 329.63],
-      [220.0, 261.63, 329.63, 392.0],
-    ];
-    let step = 0;
-
-    const triggerChord = () => {
-      if (!audioCtxRef.current || audioCtxRef.current.state === 'closed') return;
-      const now = ctx.currentTime;
-      const freqs = chords[step % chords.length];
-      step += 1;
-
-      freqs.forEach((freq, idx) => {
-        const osc = ctx.createOscillator();
-        const gain = ctx.createGain();
-        const filter = ctx.createBiquadFilter();
-
-        osc.type = idx === 0 ? 'sine' : 'triangle';
-        osc.frequency.setValueAtTime(freq, now);
-
-        filter.type = 'lowpass';
-        filter.frequency.setValueAtTime(620, now);
-
-        gain.gain.setValueAtTime(0.0001, now);
-        gain.gain.linearRampToValueAtTime(0.018 / (idx + 1), now + 1.4);
-        gain.gain.exponentialRampToValueAtTime(0.0001, now + 4.4);
-
-        osc.connect(filter);
-        filter.connect(gain);
-        gain.connect(ctx.destination);
-
-        osc.start(now);
-        osc.stop(now + 4.5);
-      });
-    };
-
-    triggerChord();
-    intervalRef.current = setInterval(triggerChord, 4200);
-    setIsPlaying(true);
-  };
-
-  const toggleAudio = () => {
-    if (isPlaying) {
-      stopAudio();
-    } else {
-      playWarmChordSequence();
-    }
-  };
+  const [awaitingGesture, setAwaitingGesture] = useState(false);
 
   useEffect(() => {
-    return () => {
-      if (intervalRef.current) clearInterval(intervalRef.current);
-      if (audioCtxRef.current) {
-        try {
-          audioCtxRef.current.close();
-        } catch {
-          // Ignore
-        }
+    const audio = audioRef.current;
+    if (!audio) return;
+
+    audio.volume = 0.75;
+
+    let unlocked = false;
+    let listenersAttached = false;
+
+    const removeUnlockListeners = () => {
+      if (!listenersAttached) return;
+      listenersAttached = false;
+      window.removeEventListener('pointerdown', handleFirstGesture, true);
+      window.removeEventListener('touchstart', handleFirstGesture, true);
+      window.removeEventListener('click', handleFirstGesture, true);
+      window.removeEventListener('keydown', handleFirstGesture, true);
+    };
+
+    const tryPlay = () => {
+      if (userPausedRef.current) return;
+      const playPromise = audio.play();
+      if (playPromise && typeof playPromise.then === 'function') {
+        playPromise
+          .then(() => {
+            unlocked = true;
+            setAwaitingGesture(false);
+            removeUnlockListeners();
+          })
+          .catch(() => {
+            if (!userPausedRef.current && !unlocked) {
+              setAwaitingGesture(true);
+              attachUnlockListeners();
+            }
+          });
       }
     };
-  }, []);
+
+    const handleFirstGesture = (event: Event) => {
+      if (userPausedRef.current || unlocked) {
+        removeUnlockListeners();
+        return;
+      }
+      if (
+        event.target instanceof Node &&
+        buttonRef.current &&
+        buttonRef.current.contains(event.target)
+      ) {
+        return;
+      }
+      tryPlay();
+    };
+
+    const attachUnlockListeners = () => {
+      if (listenersAttached) return;
+      listenersAttached = true;
+      window.addEventListener('pointerdown', handleFirstGesture, true);
+      window.addEventListener('touchstart', handleFirstGesture, true);
+      window.addEventListener('click', handleFirstGesture, true);
+      window.addEventListener('keydown', handleFirstGesture, true);
+    };
+
+    const handlePlay = () => {
+      unlocked = true;
+      setIsPlaying(true);
+      setAwaitingGesture(false);
+      removeUnlockListeners();
+    };
+
+    const handlePause = () => {
+      setIsPlaying(false);
+    };
+
+    audio.addEventListener('play', handlePlay);
+    audio.addEventListener('pause', handlePause);
+
+    tryPlay();
+
+    return () => {
+      removeUnlockListeners();
+      audio.removeEventListener('play', handlePlay);
+      audio.removeEventListener('pause', handlePause);
+      audio.pause();
+    };
+  }, [audioSrc]);
+
+  const toggleAudio = () => {
+    const audio = audioRef.current;
+    if (!audio) return;
+
+    if (!audio.paused) {
+      userPausedRef.current = true;
+      setAwaitingGesture(false);
+      audio.pause();
+    } else {
+      userPausedRef.current = false;
+      setAwaitingGesture(false);
+      audio.play().catch(() => {});
+    }
+  };
+
+  const showPrompt = awaitingGesture && !isPlaying;
 
   return (
-    <button
-      type="button"
-      onClick={toggleAudio}
-      aria-pressed={isPlaying}
-      aria-label={isPlaying ? 'Pausar música ambiental' : 'Activar música ambiental'}
-      title={isPlaying ? 'Pausar sonido' : 'Activar sonido ambiental'}
-      className="fixed bottom-5 right-5 z-40 w-10 h-10 rounded-full border border-[#D9CCBA]/60 bg-[#1C1B19]/70 backdrop-blur-md text-[#FAF8F5] flex items-center justify-center shadow-soft hover:bg-[#1C1B19] hover:border-[#FAF8F5]/60 transition-all duration-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FAF8F5]"
-    >
-      {isPlaying ? (
-        <span className="flex items-end gap-[2.5px] h-3" aria-hidden="true">
-          <span className="w-[1.5px] h-3 bg-[#E6DDCF] animate-pulse" />
-          <span className="w-[1.5px] h-2 bg-[#E6DDCF] animate-pulse [animation-delay:200ms]" />
-          <span className="w-[1.5px] h-3 bg-[#E6DDCF] animate-pulse [animation-delay:400ms]" />
-        </span>
-      ) : (
-        <svg
-          viewBox="0 0 24 24"
-          fill="none"
-          stroke="currentColor"
-          strokeWidth="1.4"
-          aria-hidden="true"
-          className="w-4 h-4 text-[#E6DDCF]/85"
-        >
-          <path d="M9 18V5l12-2v13" strokeLinecap="round" strokeLinejoin="round" />
-          <circle cx="6" cy="18" r="3" />
-          <circle cx="18" cy="16" r="3" />
-        </svg>
-      )}
-    </button>
+    <>
+      <audio
+        ref={audioRef}
+        src={audioSrc}
+        preload="auto"
+        loop
+        playsInline
+      />
+      <button
+        ref={buttonRef}
+        type="button"
+        onClick={toggleAudio}
+        aria-pressed={isPlaying}
+        aria-label={isPlaying ? 'Pausar música' : 'Activar música'}
+        title={isPlaying ? 'Pausar música' : 'Activar música'}
+        className={`fixed bottom-5 right-5 z-40 h-10 rounded-full border border-[#D9CCBA]/60 bg-[#1C1B19]/75 backdrop-blur-md text-[#FAF8F5] flex items-center justify-center shadow-soft hover:bg-[#1C1B19] hover:border-[#FAF8F5]/60 transition-all duration-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FAF8F5] ${
+          showPrompt ? 'px-4 gap-2.5' : 'w-10'
+        }`}
+      >
+        {isPlaying ? (
+          <span className="flex items-end gap-[2.5px] h-3" aria-hidden="true">
+            <span className="w-[1.5px] h-3 bg-[#E6DDCF] animate-pulse" />
+            <span className="w-[1.5px] h-2 bg-[#E6DDCF] animate-pulse [animation-delay:200ms]" />
+            <span className="w-[1.5px] h-3 bg-[#E6DDCF] animate-pulse [animation-delay:400ms]" />
+          </span>
+        ) : (
+          <>
+            <svg
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="1.4"
+              aria-hidden="true"
+              className="w-4 h-4 text-[#E6DDCF]/90 shrink-0"
+            >
+              <path d="M9 18V5l12-2v13" strokeLinecap="round" strokeLinejoin="round" />
+              <circle cx="6" cy="18" r="3" />
+              <circle cx="18" cy="16" r="3" />
+            </svg>
+            {showPrompt && (
+              <span className="text-[10px] uppercase tracking-[0.26em] text-[#E6DDCF] whitespace-nowrap font-sans">
+                Activar música
+              </span>
+            )}
+          </>
+        )}
+      </button>
+    </>
   );
 }

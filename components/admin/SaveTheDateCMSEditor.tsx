@@ -107,22 +107,6 @@ const IMAGE_SLOTS: ImageSlotMeta[] = [
     description: 'Fotografía de fondo de los viñedos de la bodega en la sección de Villamuriel.',
     defaultSrc: DEFAULT_SAVE_THE_DATE_IMAGES.location_background,
   },
-  {
-    key: 'final_portrait',
-    title: 'Cierre · Retrato Protagonista',
-    section: '03 · Guarda la Fecha',
-    aspect: 'aspect-[3/4] max-h-[140px]',
-    description: 'Retrato vertical final junto a los botones de compartir.',
-    defaultSrc: DEFAULT_SAVE_THE_DATE_IMAGES.final_portrait,
-  },
-  {
-    key: 'final_wide',
-    title: 'Cierre · Marco Panorámico',
-    section: '03 · Guarda la Fecha',
-    aspect: 'aspect-[16/10] max-h-[140px]',
-    description: 'Fotografía ancha de despedida y horizonte de celebración.',
-    defaultSrc: DEFAULT_SAVE_THE_DATE_IMAGES.final_wide,
-  },
 ];
 
 export function SaveTheDateCMSEditor() {

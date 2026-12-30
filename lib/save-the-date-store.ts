@@ -34,7 +34,7 @@ export const DEFAULT_SAVE_THE_DATE_CONFIG: SaveTheDateConfig = {
   wedding_date_display: '28 · 08 · 2027',
   wedding_location: 'Villamuriel de Cerrato · Palencia',
   whatsapp_message: DEFAULT_SAVE_THE_DATE_WHATSAPP,
-  audio_url: undefined,
+  audio_url: '/save-the-date/song.mp3',
   images: DEFAULT_SAVE_THE_DATE_IMAGES,
 };
 
