@@ -137,10 +137,11 @@ export function StorySection() {
             <div className="relative aspect-[4/5] w-4/5 sm:w-3/4 mx-auto lg:mx-0 overflow-hidden bg-[#EFE8DB] shadow-soft">
               <Image
                 src={s2Detail}
-                alt={`Detalle y compromiso de ${config.couple_names}`}
+                alt={`Detalle del anillo de compromiso de ${config.couple_names}`}
                 fill
+                unoptimized={s2Detail.startsWith('data:')}
                 sizes="(max-width: 1024px) 75vw, 35vw"
-                className={`object-cover object-center transition-transform duration-[2400ms] delay-150 ease-out ${
+                className={`object-cover object-[50%_16%] transition-transform duration-[2400ms] delay-150 ease-out ${
                   beat2.visible ? 'scale-100' : 'scale-[1.05]'
                 }`}
               />
@@ -152,10 +153,11 @@ export function StorySection() {
             <div className="relative aspect-[3/4] sm:aspect-[4/5] w-full overflow-hidden bg-[#EFE8DB] shadow-editorial">
               <Image
                 src={s2Portrait}
-                alt={`${config.couple_names} al atardecer`}
+                alt={`Mirada cómplice de ${config.couple_names} brindando al atardecer`}
                 fill
+                unoptimized={s2Portrait.startsWith('data:')}
                 sizes="(max-width: 1024px) 100vw, 58vw"
-                className={`object-cover object-[50%_32%] transition-transform duration-[2200ms] ease-out ${
+                className={`object-cover object-[50%_22%] transition-transform duration-[2200ms] ease-out ${
                   beat2.visible ? 'scale-100' : 'scale-[1.04]'
                 }`}
               />
