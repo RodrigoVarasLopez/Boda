@@ -177,10 +177,11 @@ export function StorySection() {
               <div className="relative aspect-[3/4] sm:aspect-[4/5] w-full overflow-hidden bg-[#EFE8DB] shadow-editorial">
                 <Image
                   src={s3Portrait}
-                  alt={`${config.couple_names} durante la hora dorada`}
+                  alt={`${config.couple_names} sirviendo champán al atardecer`}
                   fill
+                  unoptimized={s3Portrait.startsWith('data:')}
                   sizes="(max-width: 1024px) 100vw, 58vw"
-                  className={`object-cover object-[50%_26%] transition-transform duration-[2200ms] ease-out ${
+                  className={`object-cover object-[50%_46%] transition-transform duration-[2200ms] ease-out ${
                     beat3.visible ? 'scale-100' : 'scale-[1.04]'
                   }`}
                 />
@@ -188,13 +189,14 @@ export function StorySection() {
             </div>
 
             <div className="lg:col-span-5 flex flex-col items-center lg:items-start text-center lg:text-left space-y-8 lg:space-y-10 lg:pl-4">
-              <div className="hidden lg:block relative aspect-[4/5] w-3/4 overflow-hidden bg-[#EFE8DB] shadow-soft">
+              <div className="relative aspect-[4/5] w-4/5 sm:w-3/4 mx-auto lg:mx-0 overflow-hidden bg-[#EFE8DB] shadow-soft">
                 <Image
                   src={s3Candid}
-                  alt={`${config.couple_names} juntos con una sonrisa`}
+                  alt={`${config.couple_names} brindando elegantes de celebración`}
                   fill
-                  sizes="30vw"
-                  className={`object-cover object-[50%_30%] transition-transform duration-[2400ms] delay-150 ease-out ${
+                  unoptimized={s3Candid.startsWith('data:')}
+                  sizes="(max-width: 1024px) 75vw, 30vw"
+                  className={`object-cover object-[50%_55%] transition-transform duration-[2400ms] delay-150 ease-out ${
                     beat3.visible ? 'scale-100' : 'scale-[1.04]'
                   }`}
                 />
