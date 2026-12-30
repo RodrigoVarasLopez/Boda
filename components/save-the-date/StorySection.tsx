@@ -69,12 +69,23 @@ export function StorySection() {
         <div className="max-w-6xl mx-auto px-6 sm:px-10 lg:px-16">
           <div
             ref={beat1.ref}
-            className={`grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center transition-all duration-1000 ease-out ${
+            className={`grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-x-12 lg:gap-y-10 items-center transition-all duration-1000 ease-out ${
               beat1.visible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'
             }`}
           >
-            {/* Primary Vertical Portrait */}
-            <div className="lg:col-span-6 relative">
+            {/* Child 1 — Quote FIRST (mobile top, desktop top-right) */}
+            <div className="lg:col-span-6 lg:col-start-7 lg:row-start-1 lg:pl-6 max-w-md mx-auto lg:mx-0 text-center lg:text-left py-2 sm:py-4">
+              <span
+                aria-hidden="true"
+                className="inline-block w-8 h-[1px] bg-[#A99B8A] mb-6"
+              />
+              <p className="font-serif text-[1.75rem] sm:text-4xl lg:text-[2.5rem] leading-[1.22] font-normal text-[#1C1B19] tracking-[-0.01em]">
+                Hay historias que empiezan sin saber hasta dónde van a llegar.
+              </p>
+            </div>
+
+            {/* Child 2 — Primary Vertical Portrait (mobile middle, desktop left spanning 2 rows) */}
+            <div className="lg:col-span-6 lg:col-start-1 lg:row-start-1 lg:row-span-2 relative">
               <div className="relative aspect-[3/4] w-full overflow-hidden bg-[#EFE8DB] shadow-editorial">
                 <Image
                   src={s1Portrait}
@@ -89,18 +100,8 @@ export function StorySection() {
               </div>
             </div>
 
-            {/* Mobile: Photo 2 then Quote; Desktop: Quote on top, Photo 2 below */}
-            <div className="lg:col-span-6 lg:pl-6 flex flex-col-reverse lg:flex-col justify-between gap-8 lg:gap-12">
-              <div className="max-w-md mx-auto lg:mx-0 text-center lg:text-left py-2 sm:py-4">
-                <span
-                  aria-hidden="true"
-                  className="inline-block w-8 h-[1px] bg-[#A99B8A] mb-6"
-                />
-                <p className="font-serif text-[1.75rem] sm:text-4xl lg:text-[2.5rem] leading-[1.22] font-normal text-[#1C1B19] tracking-[-0.01em]">
-                  Hay historias que empiezan sin saber hasta dónde van a llegar.
-                </p>
-              </div>
-
+            {/* Child 3 — Shoes & Petals Detail (mobile bottom, desktop bottom-right) */}
+            <div className="lg:col-span-6 lg:col-start-7 lg:row-start-2 lg:pl-6">
               <div className="relative aspect-[4/5] w-4/5 sm:w-3/4 mx-auto lg:w-[76%] lg:ml-auto lg:mr-0 overflow-hidden bg-[#EFE8DB] shadow-soft">
                 <Image
                   src={s1Wide}
@@ -127,8 +128,19 @@ export function StorySection() {
               beat2.visible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'
             }`}
           >
-            {/* Child 1 — Engagement Ring FIRST (mobile top, desktop top-left) */}
-            <div className="lg:col-span-5 lg:col-start-1 lg:row-start-1">
+            {/* Child 1 — Quote FIRST (mobile top, desktop top-left) */}
+            <div className="lg:col-span-5 lg:col-start-1 lg:row-start-1 max-w-md mx-auto lg:mx-0 text-center lg:text-left py-2 sm:py-4">
+              <span
+                aria-hidden="true"
+                className="inline-block w-8 h-[1px] bg-[#A99B8A] mb-6"
+              />
+              <p className="font-serif italic text-[1.85rem] sm:text-4xl lg:text-[2.65rem] leading-[1.2] font-normal text-[#1C1B19]">
+                La nuestra nos ha traído hasta aquí.
+              </p>
+            </div>
+
+            {/* Child 2 — Engagement Ring SECOND (mobile middle, desktop bottom-left) */}
+            <div className="lg:col-span-5 lg:col-start-1 lg:row-start-2">
               <div className="relative aspect-[4/5] w-4/5 sm:w-3/4 mx-auto lg:w-4/5 lg:mx-0 overflow-hidden bg-[#E2D8C7] shadow-soft">
                 <Image
                   src={s2Detail}
@@ -143,7 +155,7 @@ export function StorySection() {
               </div>
             </div>
 
-            {/* Child 2 — Boat Gaze SECOND (mobile middle, desktop right spanning 2 rows) */}
+            {/* Child 3 — Boat Gaze THIRD (mobile bottom, desktop right spanning 2 rows) */}
             <div className="lg:col-span-7 lg:col-start-6 lg:row-start-1 lg:row-span-2">
               <div className="relative aspect-[3/4] sm:aspect-[4/5] w-full overflow-hidden bg-[#E2D8C7] shadow-editorial">
                 <Image
@@ -157,17 +169,6 @@ export function StorySection() {
                   }`}
                 />
               </div>
-            </div>
-
-            {/* Child 3 — Quote THIRD (mobile bottom, desktop bottom-left) */}
-            <div className="lg:col-span-5 lg:col-start-1 lg:row-start-2 max-w-md mx-auto lg:mx-0 text-center lg:text-left py-2 sm:py-4">
-              <span
-                aria-hidden="true"
-                className="inline-block w-8 h-[1px] bg-[#A99B8A] mb-6"
-              />
-              <p className="font-serif italic text-[1.85rem] sm:text-4xl lg:text-[2.65rem] leading-[1.2] font-normal text-[#1C1B19]">
-                La nuestra nos ha traído hasta aquí.
-              </p>
             </div>
           </div>
         </div>
