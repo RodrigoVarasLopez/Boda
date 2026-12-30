@@ -100,14 +100,6 @@ const IMAGE_SLOTS: ImageSlotMeta[] = [
     defaultSrc: DEFAULT_SAVE_THE_DATE_IMAGES.story_3_candid,
   },
   {
-    key: 'date_horizon',
-    title: 'Fecha · Fondo Horizonte',
-    section: '02 · Calendario',
-    aspect: 'aspect-[21/9] max-h-[140px]',
-    description: 'Franja panorámica apaisada de la sección interactiva de fecha.',
-    defaultSrc: DEFAULT_SAVE_THE_DATE_IMAGES.date_horizon,
-  },
-  {
     key: 'location_background',
     title: 'El Lugar · Fondo Viñedos',
     section: '03 · El Lugar',

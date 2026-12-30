@@ -1,14 +1,9 @@
 'use client';
 
 import React, { useEffect, useRef, useState } from 'react';
-import Image from 'next/image';
 import { AugustCalendar } from './AugustCalendar';
-import { Countdown } from './Countdown';
-import { useSaveTheDateConfig } from '@/lib/save-the-date-store';
 
 export function DateSection() {
-  const { config } = useSaveTheDateConfig();
-  const dateHorizon = config.images?.date_horizon || '/save-the-date/date-horizon.jpg';
   const sectionRef = useRef<HTMLElement | null>(null);
   const [visible, setVisible] = useState(false);
 
@@ -103,31 +98,6 @@ export function DateSection() {
           >
             <AugustCalendar />
           </div>
-        </div>
-
-        {/* Countdown Block */}
-        <div
-          className={`mt-20 sm:mt-24 lg:mt-28 pt-14 sm:pt-16 border-t border-[#D9CCBA] transition-all duration-1000 delay-300 ease-out ${
-            visible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'
-          }`}
-        >
-          <Countdown />
-        </div>
-
-        {/* Cinematic Horizon Strip Interlude */}
-        <div
-          className={`mt-20 sm:mt-24 relative aspect-[16/10] sm:aspect-[21/9] w-full overflow-hidden bg-[#D9CCBA] shadow-soft transition-all duration-1000 delay-500 ease-out ${
-            visible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'
-          }`}
-        >
-          <Image
-            src={dateHorizon}
-            alt={`${config.couple_names} contemplando el horizonte juntos`}
-            fill
-            sizes="(max-width: 1024px) 100vw, 1152px"
-            className="object-cover object-[50%_46%]"
-          />
-          <div className="absolute inset-0 bg-gradient-to-t from-[#1C1B19]/35 via-transparent to-transparent pointer-events-none" />
         </div>
       </div>
     </section>

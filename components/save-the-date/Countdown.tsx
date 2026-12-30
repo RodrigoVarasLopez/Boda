@@ -27,7 +27,12 @@ function formatNumber(n: number): string {
   return String(Math.max(0, n)).padStart(2, '0');
 }
 
-export function Countdown() {
+interface CountdownProps {
+  variant?: 'light' | 'dark';
+}
+
+export function Countdown({ variant = 'light' }: CountdownProps) {
+  const isDark = variant === 'dark';
   const [mounted, setMounted] = useState(false);
   const [timeLeft, setTimeLeft] = useState<TimeLeft>({
     days: 0,
@@ -59,7 +64,11 @@ export function Countdown() {
       aria-label="Cuenta atrás hasta el 28 de agosto de 2027"
       className="w-full max-w-2xl mx-auto text-center"
     >
-      <p className="text-[11px] sm:text-xs uppercase tracking-[0.42em] text-[#7E7971] font-sans mb-6 sm:mb-8">
+      <p
+        className={`text-[11px] sm:text-xs uppercase tracking-[0.42em] font-sans mb-6 sm:mb-8 ${
+          isDark ? 'text-[#E6DDCF]/80' : 'text-[#7E7971]'
+        }`}
+      >
         Faltan
       </p>
 
@@ -73,16 +82,24 @@ export function Countdown() {
             {index > 0 && (
               <span
                 aria-hidden="true"
-                className=" absolute left-0 top-1/2 -translate-y-1/2 h-8 sm:h-12 w-[1px] bg-[#D9CCBA]/70"
+                className={`absolute left-0 top-1/2 -translate-y-1/2 h-8 sm:h-12 w-[1px] ${
+                  isDark ? 'bg-[#E6DDCF]/25' : 'bg-[#D9CCBA]/70'
+                }`}
               />
             )}
             <span
               suppressHydrationWarning
-              className="font-serif font-light text-3xl xs:text-4xl sm:text-5xl md:text-6xl text-[#1C1B19] tracking-[0.04em] tabular-nums leading-none transition-all duration-300"
+              className={`font-serif font-light text-3xl xs:text-4xl sm:text-5xl md:text-6xl tracking-[0.04em] tabular-nums leading-none transition-all duration-300 ${
+                isDark ? 'text-[#FAF8F5]' : 'text-[#1C1B19]'
+              }`}
             >
               {unit.value}
             </span>
-            <span className="mt-2.5 sm:mt-3 text-[9px] xs:text-[10px] sm:text-[11px] uppercase tracking-[0.26em] sm:tracking-[0.32em] text-[#7E7971] font-sans">
+            <span
+              className={`mt-2.5 sm:mt-3 text-[9px] xs:text-[10px] sm:text-[11px] uppercase tracking-[0.26em] sm:tracking-[0.32em] font-sans ${
+                isDark ? 'text-[#E6DDCF]/70' : 'text-[#7E7971]'
+              }`}
+            >
               {unit.label}
             </span>
           </div>
