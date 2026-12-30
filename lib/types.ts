@@ -48,6 +48,7 @@ export interface SaveTheDateImages {
   story_3_portrait: string;
   story_3_candid: string;
   date_horizon: string;
+  location_background: string;
   final_portrait: string;
   final_wide: string;
 }

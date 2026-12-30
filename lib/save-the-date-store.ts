@@ -13,6 +13,7 @@ export const DEFAULT_SAVE_THE_DATE_IMAGES: SaveTheDateImages = {
   story_3_portrait: '/save-the-date/story-3-portrait.jpg',
   story_3_candid: '/save-the-date/story-3-candid.jpg',
   date_horizon: '/save-the-date/date-horizon.jpg',
+  location_background: '/save-the-date/location-vineyards.jpg',
   final_portrait: '/save-the-date/final-portrait.jpg',
   final_wide: '/save-the-date/final-wide.jpg',
 };

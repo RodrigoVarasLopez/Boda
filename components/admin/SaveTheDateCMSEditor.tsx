@@ -108,6 +108,14 @@ const IMAGE_SLOTS: ImageSlotMeta[] = [
     defaultSrc: DEFAULT_SAVE_THE_DATE_IMAGES.date_horizon,
   },
   {
+    key: 'location_background',
+    title: 'El Lugar · Fondo Viñedos',
+    section: '03 · El Lugar',
+    aspect: 'aspect-[16/10] max-h-[140px]',
+    description: 'Fotografía de fondo de los viñedos de la bodega en la sección de Villamuriel.',
+    defaultSrc: DEFAULT_SAVE_THE_DATE_IMAGES.location_background,
+  },
+  {
     key: 'final_portrait',
     title: 'Cierre · Retrato Protagonista',
     section: '03 · Guarda la Fecha',
